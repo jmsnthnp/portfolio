@@ -414,8 +414,6 @@ const PERSONAL = [
   ],
   tools: ["Claude Code", "Blender", "Mixamo", "Remotion", "three.js", "ComfyUI", "Local TTS", "Python", "FFmpeg"],
   groups: [{ title: "Episodes", items: [
-    { id: "stickled-e18", title: "The Man Who Loved Dragons So Much", type: "Episode 18 · Blender", r: "9:16", yt: "cmDt8BUhZN0" },
-    { id: "stickled-e17", title: "King Arthur Had Two Excaliburs?", type: "Episode 17 · Blender", r: "9:16", yt: "C6xJqyvUhXw" },
     { id: "stickled-e01", title: "How One Iron Spike Saved So Many Lives", type: "Episode 1", r: "9:16", yt: "_SAkfc8eIAU" },
     { id: "stickled-e02", title: "Why Hatters Really Went Mad", type: "Episode 2", r: "9:16", yt: "HHzoi2Gh7GQ" },
     { id: "stickled-e03", title: "Why Companies Want You To Quit", type: "Episode 3", r: "9:16", yt: "mPe0VCHTQ6o" },
@@ -425,20 +423,30 @@ const PERSONAL = [
     { id: "stickled-e07", title: "The Exploding Egg Behind Your Microwave", type: "Episode 7", r: "9:16", yt: "B8GT7q0aXA4" },
     { id: "stickled-e08", title: "Why Frozen Turkeys Explode", type: "Episode 8", r: "9:16", yt: "w7hpRT3MqOQ" },
     { id: "stickled-e09", title: "Why It's Really Called Black Friday", type: "Episode 9", r: "9:16", yt: "b6OrGpxL3e4" },
+    { id: "stickled-e10", title: "Why Cities Paid for Rat Tails", type: "Episode 10", r: "9:16", yt: "WOlpzcOJ3uk" },
+    { id: "stickled-e11", title: "The General Who Sent Camels to War", type: "Episode 11", r: "9:16", yt: "tamL3JonD-A" },
+    { id: "stickled-e12", title: "What If the Villain Actually Won", type: "Episode 12", r: "9:16", yt: "EjxlPo70Vp4" },
+    { id: "stickled-e13", title: "Was the Oracle of Delphi High", type: "Episode 13", r: "9:16", yt: "F8Dbqw9_ir8" },
+    { id: "stickled-e14", title: "The Gun That Was Meant to Save Lives", type: "Episode 14", r: "9:16", yt: "9ey-iq-2oqw" },
+    { id: "stickled-e15", title: "The Legendary Sword Japan Keeps Hidden", type: "Episode 15", r: "9:16", yt: "2gC28oZ7DM8" },
+    { id: "stickled-e16", title: "The 2,000 Year Old Story About Bad Luck", type: "Episode 16", r: "9:16", yt: "bq5q93fuyME" },
+    { id: "stickled-e17", title: "King Arthur Had Two Excaliburs?", type: "Episode 17 · Blender", r: "9:16", yt: "C6xJqyvUhXw" },
+    { id: "stickled-e18", title: "The Man Who Loved Dragons So Much", type: "Episode 18 · Blender", r: "9:16", yt: "cmDt8BUhZN0" },
   ]}]
 },
 {
   name: "Thought Render",
   kind: "Original 3D YouTube Shorts · director",
   links: [{ label: "YouTube · @Thought_Render", url: "https://www.youtube.com/@Thought_Render" }],
-  brief: "Strange true stories from history, told as short 3D films. The Mechanical Turk puts you inside the chess-playing robot that faced Napoleon, with low-poly characters in realistic sets.",
+  brief: "Strange true stories from history, told as short 3D films. One puts you inside the chess-playing robot that faced Napoleon, another follows what happened to Galileo's body parts. Low-poly characters act in realistic sets.",
   workflow: [
     "Made in Blender with Claude Code: script and fact check → AI voice-over → storyboard → characters, sets and props built through Python scripts → shots animated with Mixamo movement → Cycles render → sound, music and captions.",
     "I approve each stage before the next one starts, and review the shots one by one to catch anything that looks wrong."
   ],
   tools: ["Claude Code", "Blender", "Mixamo", "Local TTS", "ComfyUI", "Python", "FFmpeg"],
   groups: [{ title: "Videos", items: [
-    { id: "render-mechanical-turk", title: "The Robot That Faced Napoleon at Chess", type: "Blender 3D short", r: "9:16", yt: "xqW6MDeh78Q" }
+    { id: "render-mechanical-turk", title: "The Robot That Faced Napoleon at Chess", type: "Blender 3D short", r: "9:16", yt: "xqW6MDeh78Q" },
+    { id: "render-galileo", title: "What Happened to Galileo's Body Parts", type: "Blender 3D short", r: "9:16", yt: "RYCz7TNph7w" }
   ]}]
 }
 /* , { name: "Next project", kind: "...", links: [], brief: "...", workflow: "...", tools: [],
@@ -520,18 +528,21 @@ document.querySelectorAll(".row-wrap").forEach(wrap => {
 
 
 /* FILMSTRIP at the top of the page: the clips shown, in order (use video ids from above).
-   Each needs a small 5-second preview in media/strip/ (see HOW-TO-PUBLISH.md). Click a clip to watch it. */
-const STRIP = ["ep-04", "mixxi-promo-01", "stickled-e18", "ep-13", "mixxi-ugc-01", "render-mechanical-turk",
-               "ep-09", "mixxi-promo-03", "stickled-e17", "stickled-e05", "stickled-e06", "stickled-e02", "ep-02", "mixxi-ugc-02", "stickled-e01",
-               "ep-10", "mixxi-promo-02", "stickled-e03", "ep-12", "mixxi-ugc-03", "stickled-e04",
-               "ep-08", "mixxi-promo-04", "stickled-e07", "ep-03", "mixxi-promo-05", "stickled-e08",
-               "ep-05", "mixxi-promo-06", "stickled-e09"];
+   Each needs a small 5-second preview in media/strip/ (see HOW-TO-PUBLISH.md). Click a clip to watch it.
+   Keep clips of the same project apart, including the last and the first (the list loops). */
+const STRIP = ["ep-04", "render-mechanical-turk", "mixxi-promo-01", "stickled-e18", "ep-13", "stickled-e05",
+               "mixxi-ugc-01", "stickled-e17", "ep-09", "stickled-e12", "mixxi-promo-03", "stickled-e06",
+               "ep-02", "stickled-e11", "mixxi-ugc-02", "stickled-e02", "ep-10", "stickled-e15",
+               "mixxi-promo-02", "stickled-e01", "ep-12", "render-galileo", "mixxi-ugc-03", "stickled-e13",
+               "ep-07", "stickled-e03", "mixxi-promo-07", "stickled-e16", "ep-08", "stickled-e07",
+               "mixxi-promo-04", "stickled-e10", "ep-03", "stickled-e04", "mixxi-promo-05", "stickled-e14",
+               "ep-05", "stickled-e08", "mixxi-promo-06", "stickled-e09"];
 const stripHTML = copy => STRIP.map(id => {
   const c = document.querySelector(`.card[data-id="${id}"]`);
   const i = c ? c.dataset.i : "";
   const t = c ? c.querySelector("strong").textContent : id;
   return `<div class="clip" data-i="${i}" ${copy ? 'aria-hidden="true" tabindex="-1"' : `tabindex="0" role="button" aria-label="Play ${esc(t)}"`}>
-    <video src="media/strip/${id}.mp4" poster="media/img/${id}.jpg" muted loop playsinline autoplay preload="auto"></video></div>`;
+    <video data-src="media/strip/${id}.mp4" poster="media/img/${id}.jpg" muted loop playsinline preload="auto"></video></div>`;
 }).join("");
 /* repeat the clip list as many times as this screen needs, so the loop never runs out of clips
    (one copy is the "loop distance"; there must always be at least a screen's width of clips after it) */
@@ -579,7 +590,7 @@ layoutStrip(); addEventListener("resize", layoutStrip); document.fonts && docume
   strip.addEventListener("pointerleave", () => overClips = false);
   const tick = now => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    const W = half(), slow = W / 60;                 // one full loop per minute
+    const W = half(), slow = W / (STRIP.length * 2);  // about 2 seconds per clip
     const v = push ? push * slow * 9 : (overClips || still ? 0 : dir * slow);
     x += v * dt;
     if (x <= -W) x += W; if (x > 0) x -= W;          // wrap seamlessly (the list repeats)
@@ -593,8 +604,9 @@ layoutStrip(); addEventListener("resize", layoutStrip); document.fonts && docume
 /* each strip clip plays only while it is on screen (the list repeats, so most copies are off-screen) */
 const clipWatch = new IntersectionObserver(es => es.forEach(e => {
   const v = e.target.querySelector("video");
+  if (e.isIntersecting && !v.src) v.src = v.dataset.src;       // load each clip only when it gets close
   e.isIntersecting ? v.play().catch(() => {}) : v.pause();
-}), { rootMargin: "0px 200px" });
+}), { rootMargin: "0px 400px" });
 const watchClips = () => document.querySelectorAll("#track .clip:not([data-w])").forEach(c => { c.dataset.w = 1; clipWatch.observe(c); });
 watchClips(); addEventListener("resize", watchClips);
 const reel = $(".reel-bg video");
