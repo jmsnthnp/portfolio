@@ -257,7 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="label"><b>●</b>&nbsp; Portfolio · 2026</div>
       <h1>James Nathan <em>Pecundo</em></h1>
       <div class="role">AI Video Creator</div>
-      <p class="bio">I've spent more than two years making videos with AI, and I enjoy learning new tools and processes as they come out. My video workflows mainly run through Claude Code, connecting all my tools so I can move from idea to final cut fast. Alongside client work, I also take on personal projects in my spare time, most recently an animated YouTube Shorts series.</p>
+      <p class="bio">I've spent more than two years making videos with AI, and I enjoy learning new tools and processes as they come out. My video workflows mainly run through Claude Code, connecting all my tools so I can move from idea to final cut fast. Alongside client work, I also take on personal projects in my spare time, most recently two animated YouTube Shorts channels that I now build in Blender.</p>
       <div class="cta">
         <a href="#work" class="btn accent">View the work
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -305,7 +305,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="tgroup reveal"><h3>Generate</h3><p>Image, video and model tools</p>
           <div class="chips"><span class="chip">Higgsfield</span><span class="chip">Seedance</span><span class="chip">Kling</span><span class="chip">MiniMax H3</span><span class="chip">Wan 2.2</span><span class="chip">Qwen Image Edit</span><span class="chip">Gemini</span><span class="chip">Nano Banana</span><span class="chip">GPT Image</span><span class="chip">Suno</span><span class="chip">Google Flow</span><span class="chip">Runway</span><span class="chip">ElevenLabs</span></div></div>
         <div class="tgroup reveal"><h3>Build</h3><p>Pipelines, automation and local models</p>
-          <div class="chips"><span class="chip">Claude Code</span><span class="chip">ChatGPT</span><span class="chip">Grok</span><span class="chip">ComfyUI</span><span class="chip">Remotion</span><span class="chip">three.js</span><span class="chip">Python</span></div></div>
+          <div class="chips"><span class="chip">Claude Code</span><span class="chip">Blender</span><span class="chip">Mixamo</span><span class="chip">ChatGPT</span><span class="chip">Grok</span><span class="chip">ComfyUI</span><span class="chip">Remotion</span><span class="chip">three.js</span><span class="chip">Python</span></div></div>
         <div class="tgroup reveal"><h3>Finish</h3><p>Edit, grade, encode</p>
           <div class="chips"><span class="chip">CapCut</span><span class="chip">FFmpeg</span><span class="chip">+ whatever the job needs</span></div></div>
       </div>
@@ -406,13 +406,16 @@ const PERSONAL = [
   name: "Stickled Stories",
   kind: "Original YouTube Shorts series · writer, director, animator, voice",
   links: [{ label: "YouTube · @StickledStories", url: "https://www.youtube.com/@StickledStories" }],
-  brief: "\"Random stories, told by little sticks.\" A one-person animated series I write, voice, animate and finish myself. Flat stick characters act inside 3D sets, and each narrated 60-second short shows why someone who looked foolish turned out to be right.",
+  brief: "\"Random stories, told by little sticks.\" A one-person animated series I write, voice, animate and finish myself. Stick characters act inside 3D sets, and each short narrated story shows why someone who looked foolish turned out to be right.",
   workflow: [
     "A production pipeline I built and run with Claude Code: script → narration in my own voice through local TTS → word-level timing → storyboards and floor plans → three.js sets rendered with Remotion → music from ComfyUI → automated QC audits → FFmpeg finishing.",
+    "The newest episodes are fully 3D in Blender: Claude Code writes the Python scripts that build the characters, sets and cameras, and I direct each shot, reviewing drafts and sending notes until it looks right.",
     "Shared sets and styles make each new episode faster than the last, and everything runs locally with no per-video credits."
   ],
-  tools: ["Claude Code", "Remotion", "three.js", "ComfyUI", "Local TTS", "Python", "FFmpeg"],
+  tools: ["Claude Code", "Blender", "Mixamo", "Remotion", "three.js", "ComfyUI", "Local TTS", "Python", "FFmpeg"],
   groups: [{ title: "Episodes", items: [
+    { id: "stickled-e18", title: "The Man Who Loved Dragons So Much", type: "Episode 18 · Blender", r: "9:16" },
+    { id: "stickled-e17", title: "King Arthur Had Two Excaliburs?", type: "Episode 17 · Blender", r: "9:16", yt: "C6xJqyvUhXw" },
     { id: "stickled-e01", title: "How One Iron Spike Saved So Many Lives", type: "Episode 1", r: "9:16", yt: "_SAkfc8eIAU" },
     { id: "stickled-e02", title: "Why Hatters Really Went Mad", type: "Episode 2", r: "9:16", yt: "HHzoi2Gh7GQ" },
     { id: "stickled-e03", title: "Why Companies Want You To Quit", type: "Episode 3", r: "9:16", yt: "mPe0VCHTQ6o" },
@@ -422,6 +425,20 @@ const PERSONAL = [
     { id: "stickled-e07", title: "The Exploding Egg Behind Your Microwave", type: "Episode 7", r: "9:16", yt: "B8GT7q0aXA4" },
     { id: "stickled-e08", title: "Why Frozen Turkeys Explode", type: "Episode 8", r: "9:16", yt: "w7hpRT3MqOQ" },
     { id: "stickled-e09", title: "Why It's Really Called Black Friday", type: "Episode 9", r: "9:16", yt: "b6OrGpxL3e4" },
+  ]}]
+},
+{
+  name: "Thought Render",
+  kind: "Original 3D YouTube Shorts · director",
+  links: [{ label: "YouTube · @Thought_Render", url: "https://www.youtube.com/@Thought_Render" }],
+  brief: "Strange true stories from history, told as short 3D films. The Mechanical Turk puts you inside the chess-playing robot that faced Napoleon, with low-poly characters in realistic sets.",
+  workflow: [
+    "Made in Blender with Claude Code: script and fact check → AI voice-over → storyboard → characters, sets and props built through Python scripts → shots animated with Mixamo movement → Cycles render → sound, music and captions.",
+    "I approve each stage before the next one starts, and review the shots one by one to catch anything that looks wrong."
+  ],
+  tools: ["Claude Code", "Blender", "Mixamo", "Local TTS", "ComfyUI", "Python", "FFmpeg"],
+  groups: [{ title: "Videos", items: [
+    { id: "render-mechanical-turk", title: "The Robot That Faced Napoleon at Chess", type: "Blender 3D short", r: "9:16", yt: "xqW6MDeh78Q" }
   ]}]
 }
 /* , { name: "Next project", kind: "...", links: [], brief: "...", workflow: "...", tools: [],
@@ -504,8 +521,8 @@ document.querySelectorAll(".row-wrap").forEach(wrap => {
 
 /* FILMSTRIP at the top of the page: the clips shown, in order (use video ids from above).
    Each needs a small 5-second preview in media/strip/ (see HOW-TO-PUBLISH.md). Click a clip to watch it. */
-const STRIP = ["ep-04", "mixxi-promo-01", "stickled-e05", "ep-13", "mixxi-ugc-01", "stickled-e06",
-               "ep-09", "mixxi-promo-03", "stickled-e02", "ep-02", "mixxi-ugc-02", "stickled-e01",
+const STRIP = ["ep-04", "mixxi-promo-01", "stickled-e18", "ep-13", "mixxi-ugc-01", "render-mechanical-turk",
+               "ep-09", "mixxi-promo-03", "stickled-e17", "stickled-e05", "stickled-e06", "stickled-e02", "ep-02", "mixxi-ugc-02", "stickled-e01",
                "ep-10", "mixxi-promo-02", "stickled-e03", "ep-12", "mixxi-ugc-03", "stickled-e04",
                "ep-08", "mixxi-promo-04", "stickled-e07", "ep-03", "mixxi-promo-05", "stickled-e08",
                "ep-05", "mixxi-promo-06", "stickled-e09"];
